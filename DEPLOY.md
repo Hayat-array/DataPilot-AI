@@ -1,3 +1,21 @@
+# DataPilot AI Vercel deployment (December 2026)
+
+## First: resolve DEPLOYMENT_NOT_FOUND
+
+A Vercel `404 DEPLOYMENT_NOT_FOUND` page means the requested deployment is unavailable at the Vercel platform. It is **not** proof that Flask returned a 404, and GitHub changes alone cannot restore an unassigned domain or deleted deployment.
+
+1. In Vercel, open the **DataPilot AI** project and confirm the connected GitHub repo is `Hayat-array/DataPilot-AI`, root directory `./`, production branch `main`.
+2. Confirm that `data-pilot-ai-six.vercel.app` is assigned to that project's **Production** domain. If it was removed or the project was deleted, add the appropriate domain or use the valid production URL Vercel assigns.
+3. Once the account deployment quota resets, create a new **Production** deployment from the latest `main` commit. Do not redeploy a missing/old deployment URL.
+4. Verify the resulting deployment shows **Ready**, then open `/` and `/api/health/live` on the *actual domain shown under the Ready deployment*.
+5. If `/` shows a Flask 500, inspect Vercel **Runtime Logs**. If the page still says `DEPLOYMENT_NOT_FOUND`, inspect **Domains**, **Git**, and **Deployments** in Vercel instead of debugging Flask.
+
+The repository config keeps Flask in `api/index.py`, uses Python 3.12, and uses stdout logging and `/tmp` for Vercel temporary files. The homepage and liveness check can load without MongoDB or an AI key; configure integrations in Vercel Environment Variables for the features that use them. Don't paste real credentials in tickets or chats.
+
+**Behavior and safety:** Browser-side dataset preview, filters and charts are available. **AI-generated Python execution is intentionally disabled** until isolated code execution is implemented; `/api/chat` returns 503 instead of executing untrusted code. Uploaded datasets are cached in instance-local `/tmp`; Vercel does not guarantee persistence or cross-instance sharing. A durable database/object storage integration is required for production datasets.
+
+---
+
 # Deploying DataPilot AI to Vercel
 
 ## Prerequisites

@@ -23,6 +23,5 @@
   "env": {
     "FLASK_ENV": "production",
     "VALIDATE_ENV_ON_START": "false"
-  },
-  "regions": ["iad1"]
+  }
 }
