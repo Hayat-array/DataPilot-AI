@@ -1,4 +1,18 @@
-# DataPilot AI Vercel deployment (December 2026)
+# DataPilot AI Vercel deployment
+
+## Fix for Vercel 5,807 MB bundle failure (December 16, 2026)
+
+The failed deployment in Vercel used **branch `add-python-static-ci-20261215`, commit `8ad8d71`**. That branch still has the original heavyweight `requirements.txt` with `sentence-transformers`, FAISS, LangChain, NumPy and pandas. It is **not** the updated production source.
+
+**Do not redeploy that old commit or its preview URL.** The current `main` branch has only Flask, python-dotenv, pymongo, openpyxl and xlrd runtime requirements, a pinned Python 3.12, and a Flask serverless startup smoke test. A new CI size guard verifies installed packages remain under 300 MiB (allowing headroom below Vercel's 500 MB Python function cap). This is a source-code/CI check, not a guarantee of Vercel's final package size.
+
+In Vercel → **Deployments**, select a deployment sourced from the latest `main` commit (or a new preview built from a branch based on that commit). Do not choose `add-python-static-ci-20261215`. In **Settings → Git**, confirm `Hayat-array/DataPilot-AI` and production branch `main`, with project root `./`. Once the Hobby quota allows, deploy `main` to Production. Check `/` and `/api/health/live` on its assigned Ready domain.
+
+**Important:** To keep the serverless bundle safe, AI-generated Python execution is disabled, and the browser retains dataset preview/filter/chart features. Production uploads cached in `/tmp` are temporary and not shared across instances. Restore full AI analysis only via a separate isolated execution backend.
+
+---
+
+ (December 2026)
 
 ## First: resolve DEPLOYMENT_NOT_FOUND
 
